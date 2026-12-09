@@ -1,0 +1,11 @@
+{
+  "health": "OK",
+  "hour_form": "OK",
+  "batch_rows": 1320,
+  "browser_vs_submission_max_difference": 0.0,
+  "invalid_hour_rejected": true,
+  "mobile_width": 390,
+  "mobile_scroll_width": 390,
+  "quality_page_holdout_mae": "98.37",
+  "page_errors": []
+}

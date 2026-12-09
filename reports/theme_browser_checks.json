@@ -1,0 +1,9 @@
+{
+  "default_theme": "dark",
+  "theme_cookie_persistent": true,
+  "works_without_javascript": true,
+  "mobile_width": 390,
+  "horizontal_overflow": 0,
+  "both_theme_forecasts": 1090.0,
+  "demo_preserved_after_theme_change": true
+}

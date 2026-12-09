@@ -1,0 +1,14 @@
+{
+  "test.csv": {
+    "sha256": "5df97ef0d4774eee248f493fe72dcb046c781a92bfd2e2b2307b7b56c261160d",
+    "bytes": 150674
+  },
+  "sample_submission.csv": {
+    "sha256": "76743c96e72ca0a18fa74091c109360f028288af93ae5cd8b870e7e49aade459",
+    "bytes": 14555
+  },
+  "train.csv": {
+    "sha256": "b8a30717116bdd343f4e53ff25cf551afb1ce440cae5199d38fe2242e5cecb68",
+    "bytes": 926534
+  }
+}

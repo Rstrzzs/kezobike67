@@ -1,0 +1,17 @@
+{
+  "responsive_widths": [
+    1440,
+    390
+  ],
+  "mobile_horizontal_overflow": 0,
+  "routes_checked": [
+    "/",
+    "/predict",
+    "/scenarios",
+    "/batch",
+    "/quality"
+  ],
+  "javascript_disabled": true,
+  "default_prediction": 1090.0,
+  "regression_tests_passed": 8
+}

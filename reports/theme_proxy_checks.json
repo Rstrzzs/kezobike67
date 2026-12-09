@@ -1,0 +1,10 @@
+{
+  "cookies_stripped_from_every_request": true,
+  "javascript_disabled": true,
+  "light_dark_switch": true,
+  "all_navigation_keeps_theme": true,
+  "post_keeps_theme": true,
+  "reload_keeps_theme": true,
+  "mobile_width": 390,
+  "horizontal_overflow": 0
+}

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.DS_Store
+data/*.csv
+catboost_info/
+reports/training.log
+
+# Keep organizer data, row-level training results and local credentials out of Git
+reports/predictions.csv
+reports/largest_errors.csv
+reports/*.log
+.env*
+*.pem
+*.key

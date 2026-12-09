@@ -1,0 +1,14 @@
+{
+  "async_calculation_without_document_navigation": true,
+  "examples_from_organizer_data": true,
+  "stale_result_warning": true,
+  "closed_rental_zero": true,
+  "scenario_input_preserved": true,
+  "batch_rows": 1320,
+  "selected_file_preserved": true,
+  "five_mobile_nav_items_visible": true,
+  "mobile_overflow": 0,
+  "network_failure_preserves_inputs": true,
+  "javascript_disabled_fallback": true,
+  "js_errors": []
+}

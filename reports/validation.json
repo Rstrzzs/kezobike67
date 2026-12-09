@@ -1,0 +1,160 @@
+{
+  "seed": 2026,
+  "scheme": "62 held-out days, 3 shuffled day-group folds on remaining 248 days; no day overlap",
+  "development_days": 248,
+  "holdout_days": 62,
+  "holdout_rows": 1566,
+  "selected": [
+    "cat_mae_depth8",
+    "lgb_mae_leaves31"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "specs": [
+    {
+      "name": "cat_mae_depth8",
+      "kind": "cat",
+      "features": "enhanced",
+      "loss": "MAE",
+      "depth": 8
+    },
+    {
+      "name": "lgb_mae_leaves31",
+      "kind": "lgb",
+      "features": "enhanced",
+      "loss": "regression_l1",
+      "leaves": 31
+    }
+  ],
+  "iterations": {
+    "cat_mae_depth8": 2140,
+    "lgb_mae_leaves31": 2377
+  },
+  "cv_mae": 102.60043428516393,
+  "fold_mae": [
+    103.2967569034758,
+    106.12368826243646,
+    98.302984812948
+  ],
+  "holdout_mae": 98.37496513983919,
+  "holdout_rounded_mae": 98.3786717752235,
+  "ensemble": {
+    "models": [
+      "cat_mae_depth8",
+      "lgb_mae_leaves31"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "fold_mae": [
+      103.2967569034758,
+      106.12368826243646,
+      98.302984812948
+    ],
+    "cv_mae": 102.60043428516393,
+    "improvement_each_fold": [
+      0.8224080581249353,
+      1.7413227796779864,
+      1.5731749382464955
+    ],
+    "accepted": true
+  },
+  "closed_zero": true,
+  "refit_seconds": 69.16164559499998,
+  "reproduction_max_abs_diff": 0.0,
+  "feature_columns": [
+    [
+      "День наблюдения",
+      "Час",
+      "Температура воздуха, °C",
+      "Влажность, %",
+      "Скорость ветра, м/с",
+      "Видимость, м",
+      "Температура точки росы, °C",
+      "Солнечная радиация, МДж/м²",
+      "Количество осадков, мм",
+      "Высота снежного покрова, см",
+      "Сезон",
+      "Праздничный день",
+      "Работа велопроката",
+      "День недели",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "day_index_sin",
+      "day_index_cos",
+      "hour_weekday",
+      "hour_season",
+      "hour_open",
+      "temp_humidity",
+      "dew_gap",
+      "rain_present",
+      "snow_present",
+      "day_index_squared",
+      "invalid_День наблюдения",
+      "invalid_Час",
+      "invalid_Температура воздуха, °C",
+      "invalid_Температура воздуха, К",
+      "invalid_Влажность, %",
+      "invalid_Скорость ветра, м/с",
+      "invalid_Скорость ветра, км/ч",
+      "invalid_Видимость, м",
+      "invalid_Температура точки росы, °C",
+      "invalid_Солнечная радиация, МДж/м²",
+      "invalid_Количество осадков, мм",
+      "invalid_Высота снежного покрова, см"
+    ],
+    [
+      "День наблюдения",
+      "Час",
+      "Температура воздуха, °C",
+      "Влажность, %",
+      "Скорость ветра, м/с",
+      "Видимость, м",
+      "Температура точки росы, °C",
+      "Солнечная радиация, МДж/м²",
+      "Количество осадков, мм",
+      "Высота снежного покрова, см",
+      "Сезон",
+      "Праздничный день",
+      "Работа велопроката",
+      "День недели",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "day_index_sin",
+      "day_index_cos",
+      "hour_weekday",
+      "hour_season",
+      "hour_open",
+      "temp_humidity",
+      "dew_gap",
+      "rain_present",
+      "snow_present",
+      "day_index_squared",
+      "invalid_День наблюдения",
+      "invalid_Час",
+      "invalid_Температура воздуха, °C",
+      "invalid_Температура воздуха, К",
+      "invalid_Влажность, %",
+      "invalid_Скорость ветра, м/с",
+      "invalid_Скорость ветра, км/ч",
+      "invalid_Видимость, м",
+      "invalid_Температура точки росы, °C",
+      "invalid_Солнечная радиация, МДж/м²",
+      "invalid_Количество осадков, мм",
+      "invalid_Высота снежного покрова, см"
+    ]
+  ],
+  "training_rows": 7870,
+  "test_rows": 1320,
+  "holdout_complete_plausible_rows": 1509,
+  "holdout_complete_plausible_mae": 95.94842922179022,
+  "fold_mean_mae": 102.57447665962009,
+  "fold_std_mae": 3.233379777076239
+}

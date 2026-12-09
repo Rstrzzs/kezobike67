@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "holdout_fraction": 0.2,
+  "development_folds": 3,
+  "thread_count": 4,
+  "candidates": [
+    {"name":"cat_mae_raw", "kind":"cat", "features":"raw", "loss":"MAE", "depth":6},
+    {"name":"cat_mae_clean", "kind":"cat", "features":"clean", "loss":"MAE", "depth":6},
+    {"name":"cat_mae_enhanced", "kind":"cat", "features":"enhanced", "loss":"MAE", "depth":6},
+    {"name":"cat_mae_id_check", "kind":"cat", "features":"enhanced", "loss":"MAE", "depth":6, "include_id":true},
+    {"name":"cat_mae_depth8", "kind":"cat", "features":"enhanced", "loss":"MAE", "depth":8},
+    {"name":"cat_rmse", "kind":"cat", "features":"enhanced", "loss":"RMSE", "depth":6},
+    {"name":"cat_log_rmse", "kind":"cat", "features":"enhanced", "loss":"RMSE", "depth":6, "log_target":true},
+    {"name":"lgb_mae_clean", "kind":"lgb", "features":"clean", "loss":"regression_l1", "leaves":15},
+    {"name":"lgb_mae_enhanced", "kind":"lgb", "features":"enhanced", "loss":"regression_l1", "leaves":15},
+    {"name":"lgb_mae_leaves31", "kind":"lgb", "features":"enhanced", "loss":"regression_l1", "leaves":31},
+    {"name":"lgb_mse", "kind":"lgb", "features":"enhanced", "loss":"regression_l2", "leaves":15},
+    {"name":"extra_trees", "kind":"extra", "features":"enhanced"}
+  ]
+}
