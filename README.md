@@ -4,6 +4,10 @@
 
 Сравнение с предыдущей версией и ограничения: [improvement_report.md](reports/improvement_report.md).
 
+## Отдельный кандидат с поправкой по часу
+
+[submission_hour_bias.csv](submissions/submission_hour_bias.csv) — новый вариант для следующей отправки. Локальная MAE на прежних отложенных днях снизилась с 76.67 до 75.90. Оценка Kaggle пока неизвестна. Родительский histogram-файл сохранён. [Метод и воспроизведение](reports/hour_bias_report.md).
+
 ## Экспериментальная смесь HistGradientBoosting
 
 [submission_histogram.csv](submissions/submission_histogram.csv) — следующий эксперимент. OOF MAE 79.38, MAE на прежних отложенных днях 76.67. Для подтверждённой модели Power эти оценки составляют 80.08 и 76.85. Оценка нового файла на Kaggle пока неизвестна. [Метод и воспроизведение](reports/histogram_report.md).

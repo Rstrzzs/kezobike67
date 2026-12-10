@@ -1,0 +1,17 @@
+{
+  "mode": "hour_work",
+  "prior": 150,
+  "diagnostic_cv_mae": 78.99580842721528,
+  "fold_mae": [
+    76.96304467116836,
+    81.21143792186352,
+    78.79964034640778
+  ],
+  "grid_size": 16,
+  "previous_cv_mae": 79.37508770042993,
+  "target_public_range": [
+    74,
+    75
+  ],
+  "public_mae": null
+}

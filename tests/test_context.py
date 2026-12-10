@@ -100,3 +100,28 @@ def test_histogram_predictor_loads_in_separate_cli_process(tmp_path):
     actual = pd.read_csv(tmp_path / 'output.csv')
     np.testing.assert_array_equal(actual.id, expected.id)
     np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)
+
+def test_hour_bias_handles_float_hours_closed_and_unknown_groups():
+    from src.hour_bias_model import HourBiasPredictor
+    from src.pipeline import HOUR, WEEKDAY, HOLIDAY
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(3).copy()
+    frame[HOUR] = [8, 8.0, 99]
+    frame[WEEKDAY] = 'Понедельник'
+    frame[HOLIDAY] = 'Нет'
+    frame[OPEN] = ['Да', 'Нет', 'Да']
+    model = HourBiasPredictor(ConstantModel(100), 'hour_work', {'8_True': 10})
+    np.testing.assert_array_equal(model.predict(frame), [110., 0., 100.])
+
+
+def test_hour_bias_predictor_loads_in_separate_cli_process(tmp_path):
+    import subprocess
+    import sys
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(4)
+    expected = pd.read_csv(ROOT / 'submissions/submission_hour_bias.csv').head(4)
+    frame.to_csv(tmp_path / 'input.csv', index=False)
+    subprocess.run([sys.executable, '-m', 'src.infer', '--model',
+        str(ROOT / 'models/hour_bias_pipeline.joblib'), '--input', str(tmp_path / 'input.csv'),
+        '--output', str(tmp_path / 'output.csv')], cwd=ROOT, check=True, timeout=60)
+    actual = pd.read_csv(tmp_path / 'output.csv')
+    np.testing.assert_array_equal(actual.id, expected.id)
+    np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)

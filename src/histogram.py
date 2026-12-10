@@ -60,6 +60,7 @@ def search(a, x, y, folds, previous, refined, calibrated, power, small):
             oof[va] = best_p
             ns.append(best_n)
             print(leaves, best_score, best_n, flush=True)
+        np.savez(ROOT/"reports"/("context_histogram_"+str(leaves)+".npz"),p=oof,iterations=ns)
         predictions.append(oof)
         specs.append(dict(leaves=leaves, iterations=int(np.median(ns))))
     dev = folds['development_indices']
