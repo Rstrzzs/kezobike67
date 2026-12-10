@@ -1,0 +1,23 @@
+{
+  "cv_mae": 80.77530203092988,
+  "scale": 1.02,
+  "offset": -8,
+  "fold_mae": [
+    79.05774937020519,
+    82.41283238120657,
+    80.84859930086327
+  ],
+  "grid_size": 187,
+  "target_public_mae": 73,
+  "public_mae": null,
+  "previous_cv_mae": 81.48470319005878,
+  "previous_holdout_mae": 77.51298140430299,
+  "holdout_mae": 76.99912400667637,
+  "holdout_rows": 1566,
+  "test_rows": 1320,
+  "same_previously_published_holdout": true,
+  "serialization_max_difference": 0.0,
+  "cli_max_abs_difference": 0.0,
+  "closed_zero_check": true,
+  "csv_check": "1320 unique ids, correct template columns and order, finite nonnegative predictions"
+}

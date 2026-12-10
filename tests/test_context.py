@@ -40,3 +40,16 @@ def test_refined_csv_matches_batch_single_and_closed_hour_predictions():
     closed = frame.head(3).copy()
     closed[OPEN] = 'Нет'
     np.testing.assert_array_equal(model.predict(closed), np.zeros(3))
+
+def test_calibrated_predictor_loads_in_separate_cli_process(tmp_path):
+    import subprocess
+    import sys
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(4)
+    expected = pd.read_csv(ROOT / 'submissions/submission_calibrated.csv').head(4)
+    frame.to_csv(tmp_path / 'input.csv', index=False)
+    subprocess.run([sys.executable, '-m', 'src.infer', '--model',
+        str(ROOT / 'models/calibrated_pipeline.joblib'), '--input', str(tmp_path / 'input.csv'),
+        '--output', str(tmp_path / 'output.csv')], cwd=ROOT, check=True, timeout=60)
+    actual = pd.read_csv(tmp_path / 'output.csv')
+    np.testing.assert_array_equal(actual.id, expected.id)
+    np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)

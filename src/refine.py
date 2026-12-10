@@ -82,6 +82,7 @@ def search(a, x, y, folds, previous):
             oof[va] = predict_model(model, name, x.iloc[va], a.iloc[va])
             iterations.append(n)
             print(name, float(np.mean(abs(oof[va] - y[va]))), n, flush=True)
+        np.savez(ROOT / "reports" / ("context_refined_" + name + ".npz"), p=oof, iterations=iterations)
         predictions.append(oof)
         specs.append(dict(name=name, iterations=int(np.median(iterations))))
     matrix = np.stack(predictions)[:, dev]
