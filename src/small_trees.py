@@ -47,6 +47,7 @@ def search(a, x, y, folds, previous, refined, calibrated, power):
         specialist[va] = postprocess(model.predict(x.iloc[va]), a.iloc[va])
         ns.append(n)
         print(float(np.mean(abs(specialist[va] - y[va]))), n, flush=True)
+    np.savez(ROOT / 'reports/context_small_trees.npz', p=specialist, iterations=ns)
     dev = folds['development_indices']
     candidates = []
     for weight in np.arange(0, 1.001, .125):

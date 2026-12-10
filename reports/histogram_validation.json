@@ -1,0 +1,39 @@
+{
+  "base_weight": 0.875,
+  "models": [
+    {
+      "leaves": 15,
+      "iterations": 1000,
+      "weight": 0.0625
+    },
+    {
+      "leaves": 31,
+      "iterations": 600,
+      "weight": 0.0625
+    }
+  ],
+  "cv_mae": 79.37508770042993,
+  "previous_cv_mae": 79.53664506916144,
+  "grid_size": 153,
+  "weight_step": 0.0625,
+  "target_public_mae": 73,
+  "public_mae": null,
+  "experimental": true,
+  "previous_holdout_mae": 77.467270177077,
+  "holdout_mae": 76.66838073290009,
+  "holdout_rows": 1566,
+  "test_rows": 1320,
+  "same_previously_published_holdout": true,
+  "serialization_max_difference": 0.0,
+  "fold_mae": [
+    77.20131870902311,
+    81.72599411222791,
+    79.18407964157404
+  ],
+  "confirmed_base_holdout_mae": 76.85491219263157,
+  "confirmed_public_mae": 75.32567,
+  "confirmed_public_submission": "submissions/submission_power.csv",
+  "cli_max_abs_difference": 0.0,
+  "closed_zero_check": true,
+  "csv_check": "1320 unique ids, correct template columns and order, finite nonnegative predictions"
+}

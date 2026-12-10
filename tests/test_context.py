@@ -76,3 +76,27 @@ def test_power_predictor_loads_in_separate_cli_process(tmp_path):
     actual = pd.read_csv(tmp_path / 'output.csv')
     np.testing.assert_array_equal(actual.id, expected.id)
     np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)
+
+def test_histogram_wrapper_preserves_missing_weather_semantics():
+    from src.histogram_model import HistogramTargetModel
+    class MissingAwareModel:
+        def predict(self, matrix):
+            assert np.isnan(matrix[0, 0])
+            assert matrix[1, 0] == 1
+            return np.full(len(matrix), 2.)
+    model = HistogramTargetModel(MissingAwareModel())
+    np.testing.assert_array_equal(model.predict(pd.DataFrame({'value': [-999., 1.]})), [4., 4.])
+
+
+def test_histogram_predictor_loads_in_separate_cli_process(tmp_path):
+    import subprocess
+    import sys
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(4)
+    expected = pd.read_csv(ROOT / 'submissions/submission_histogram.csv').head(4)
+    frame.to_csv(tmp_path / 'input.csv', index=False)
+    subprocess.run([sys.executable, '-m', 'src.infer', '--model',
+        str(ROOT / 'models/histogram_pipeline.joblib'), '--input', str(tmp_path / 'input.csv'),
+        '--output', str(tmp_path / 'output.csv')], cwd=ROOT, check=True, timeout=60)
+    actual = pd.read_csv(tmp_path / 'output.csv')
+    np.testing.assert_array_equal(actual.id, expected.id)
+    np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)

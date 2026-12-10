@@ -4,6 +4,10 @@
 
 Сравнение с предыдущей версией и ограничения: [improvement_report.md](reports/improvement_report.md).
 
+## Экспериментальная смесь HistGradientBoosting
+
+[submission_histogram.csv](submissions/submission_histogram.csv) — следующий эксперимент. OOF MAE 79.38, MAE на прежних отложенных днях 76.67. Для подтверждённой модели Power эти оценки составляют 80.08 и 76.85. Оценка нового файла на Kaggle пока неизвестна. [Метод и воспроизведение](reports/histogram_report.md).
+
 ## Экспериментальная версия с CV 79.54
 
 [submission_small_trees.csv](submissions/submission_small_trees.csv) опубликован по просьбе пользователя. OOF улучшилась с 80.08 до 79.54, а MAE на отложенных днях выросла с 76.85 до 77.47. Оценка Kaggle пока неизвестна. [Метод и воспроизведение](reports/small_trees_report.md).

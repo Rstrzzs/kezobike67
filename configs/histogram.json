@@ -1,0 +1,27 @@
+{
+  "base_weight": 0.875,
+  "models": [
+    {
+      "leaves": 15,
+      "iterations": 1000,
+      "weight": 0.0625
+    },
+    {
+      "leaves": 31,
+      "iterations": 600,
+      "weight": 0.0625
+    }
+  ],
+  "cv_mae": 79.37508770042993,
+  "previous_cv_mae": 79.53664506916144,
+  "fold_mae": [
+    77.20131870902311,
+    81.72599411222791,
+    79.18407964157404
+  ],
+  "grid_size": 153,
+  "weight_step": 0.0625,
+  "target_public_mae": 73,
+  "public_mae": null,
+  "experimental": true
+}
