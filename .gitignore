@@ -15,3 +15,5 @@ reports/*.log
 .env*
 *.pem
 *.key
+
+reports/context_*.npz

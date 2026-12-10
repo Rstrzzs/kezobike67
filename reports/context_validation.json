@@ -1,0 +1,36 @@
+{
+  "base_weight": 0.5,
+  "models": [
+    {
+      "kind": "cat",
+      "depth": 6,
+      "iterations": 3720,
+      "weight": 0.25
+    },
+    {
+      "kind": "lgb",
+      "iterations": 4546,
+      "weight": 0.25,
+      "num_leaves": 31
+    }
+  ],
+  "cv_mae": 84.951353541374,
+  "fold_mae": [
+    83.42887653267853,
+    86.20285414133838,
+    85.2202194045143
+  ],
+  "base_public_kaggle_mae": 82.22664,
+  "weight_grid_step": 0.25,
+  "weight_grid_size": 35,
+  "holdout_mae": 82.90192441556772,
+  "holdout_rows": 1566,
+  "test_rows": 1320,
+  "known_weather_only": true,
+  "reference_features": "Organizer train/test weather, with no targets or IDs",
+  "same_previously_published_holdout": true,
+  "serialization_max_difference": 0.0,
+  "cli_max_abs_difference": 0.0,
+  "closed_zero_check": true,
+  "csv_check": "1320 unique ids, correct template order and columns, finite nonnegative predictions"
+}
