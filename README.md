@@ -6,7 +6,7 @@
 
 ## Новая отправка после 75.61129
 
-[submission_power.csv](submissions/submission_power.csv) — следующий кандидат. На прежних отложенных днях MAE изменилась с 77.00 до 76.85, OOF — с 80.78 до 80.08. Оценка нового файла на Kaggle пока неизвестна. [Метод и воспроизведение](reports/power_report.md).
+[submission_power.csv](submissions/submission_power.csv) — следующий кандидат. На прежних отложенных днях MAE изменилась с 77.00 до 76.85, OOF — с 80.78 до 80.08. Сообщённая оценка Kaggle — 75.32567. [Метод и воспроизведение](reports/power_report.md).
 
 ## Калиброванная версия
 

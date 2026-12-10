@@ -19,5 +19,6 @@
   "weight_step": 0.125,
   "previous_public_mae": 75.61129,
   "target_public_mae": 74,
-  "public_mae": null
+  "public_mae": 75.32567,
+  "public_mae_source": "user_reported"
 }

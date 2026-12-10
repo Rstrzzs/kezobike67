@@ -1,0 +1,21 @@
+{
+  "target_public_mae": 71,
+  "latest_reported_public_mae": 75.32567,
+  "public_mae_source": "user_reported",
+  "target_reached": false,
+  "screened_configurations": 6,
+  "finalist": {
+    "num_leaves": 15,
+    "min_child_samples": 15,
+    "learning_rate": 0.03,
+    "reg_lambda": 3,
+    "iterations": 13569,
+    "weight": 0.375
+  },
+  "previous_cv_mae": 80.07781414409592,
+  "trial_cv_mae": 79.53664506916144,
+  "previous_holdout_mae": 76.85491219263157,
+  "trial_holdout_mae": 77.467270177077,
+  "recommended_submission": "submissions/submission_power.csv",
+  "note": "Trial improved development OOF but worsened the same previously published holdout. It was not adopted. No public Kaggle score for the trial was measured."
+}
