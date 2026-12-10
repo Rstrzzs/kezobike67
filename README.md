@@ -4,15 +4,19 @@
 
 Сравнение с предыдущей версией и ограничения: [improvement_report.md](reports/improvement_report.md).
 
-## Последний кандидат для Kaggle
+## Новая отправка после 75.61129
 
-[submission_calibrated.csv](submissions/submission_calibrated.csv) содержит небольшую коррекцию последнего ансамбля. На прежних отложенных днях MAE снизилась с 77.51 до 77.00, OOF — с 81.48 до 80.78. Оценка Kaggle для этого файла пока неизвестна. [Метод и воспроизведение](reports/calibrated_report.md).
+[submission_power.csv](submissions/submission_power.csv) — следующий кандидат. На прежних отложенных днях MAE изменилась с 77.00 до 76.85, OOF — с 80.78 до 80.08. Оценка нового файла на Kaggle пока неизвестна. [Метод и воспроизведение](reports/power_report.md).
 
-## Следующая отправка Kaggle
+## Калиброванная версия
+
+[submission_calibrated.csv](submissions/submission_calibrated.csv) содержит небольшую коррекцию последнего ансамбля. На прежних отложенных днях MAE снизилась с 77.51 до 77.00, OOF — с 81.48 до 80.78. Сообщённая оценка Kaggle — 75.61129. [Метод и воспроизведение](reports/calibrated_report.md).
+
+## Предыдущий ансамбль
 
 [submission_refined.csv](submissions/submission_refined.csv) — новая версия после результата 76.06804. На прежних отложенных днях MAE снизилась с 82.90 до 77.51, OOF — с 84.95 до 81.48. Оценка нового файла на Kaggle ещё неизвестна. [Метод и воспроизведение](reports/refined_report.md).
 
-## Новый вариант для Kaggle
+## Версия с погодным контекстом
 
 [submission_context.csv](submissions/submission_context.csv) использует погоду соседних часов. На прежних отложенных днях MAE снизилась с 90.80 до 82.90, OOF — с 92.54 до 84.95. Оценка нового файла на Kaggle пока неизвестна. [Метод и воспроизведение](reports/context_report.md).
 

@@ -9,7 +9,7 @@
   ],
   "grid_size": 187,
   "target_public_mae": 73,
-  "public_mae": null,
+  "public_mae": 75.61129,
   "previous_cv_mae": 81.48470319005878,
   "previous_holdout_mae": 77.51298140430299,
   "holdout_mae": 76.99912400667637,
@@ -19,5 +19,6 @@
   "serialization_max_difference": 0.0,
   "cli_max_abs_difference": 0.0,
   "closed_zero_check": true,
-  "csv_check": "1320 unique ids, correct template columns and order, finite nonnegative predictions"
+  "csv_check": "1320 unique ids, correct template columns and order, finite nonnegative predictions",
+  "public_mae_source": "user_reported"
 }

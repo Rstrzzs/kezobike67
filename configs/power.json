@@ -1,0 +1,23 @@
+{
+  "base_weight": 0.625,
+  "models": [
+    {
+      "kind": "lgb",
+      "power": 0.5,
+      "iterations": 3600,
+      "weight": 0.375
+    }
+  ],
+  "cv_mae": 80.07781414409592,
+  "previous_cv_mae": 80.77530203092988,
+  "fold_mae": [
+    78.1926673921007,
+    82.071509834161,
+    79.9581037887774
+  ],
+  "grid_size": 45,
+  "weight_step": 0.125,
+  "previous_public_mae": 75.61129,
+  "target_public_mae": 74,
+  "public_mae": null
+}
