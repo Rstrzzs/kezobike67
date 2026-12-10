@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "weight_step": 0.25,
+  "candidates": [
+    {"name":"cat_mae_long_d6","kind":"cat","features":"demand_v2","loss":"MAE","depth":6,"max_iterations":10000,"learning_rate":0.035,"l2_leaf_reg":5,"patience":500,"open_only":true},
+    {"name":"smooth_residual","kind":"smoothcat","features":"demand_v2","max_iterations":7000,"open_only":true,"thread_count":2},
+    {"name":"lgb_l1_31","kind":"lgb","features":"demand_v2","loss":"regression_l1","leaves":31,"max_iterations":6500,"learning_rate":0.025,"min_child_samples":10,"reg_lambda":2,"colsample_bytree":1.0,"patience":400,"open_only":true}
+  ]
+}

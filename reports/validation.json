@@ -5,66 +5,70 @@
   "holdout_days": 62,
   "holdout_rows": 1566,
   "selected": [
-    "cat_mae_depth8",
-    "lgb_mae_leaves31"
+    "cat_mae_long_d6",
+    "smooth_residual",
+    "lgb_l1_31"
   ],
   "weights": [
+    0.25,
     0.5,
-    0.5
+    0.25
   ],
   "specs": [
     {
-      "name": "cat_mae_depth8",
+      "name": "cat_mae_long_d6",
       "kind": "cat",
-      "features": "enhanced",
+      "features": "demand_v2",
       "loss": "MAE",
-      "depth": 8
+      "depth": 6,
+      "max_iterations": 10000,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "patience": 500,
+      "open_only": true
     },
     {
-      "name": "lgb_mae_leaves31",
+      "name": "smooth_residual",
+      "kind": "smoothcat",
+      "features": "demand_v2",
+      "max_iterations": 7000,
+      "open_only": true,
+      "thread_count": 2
+    },
+    {
+      "name": "lgb_l1_31",
       "kind": "lgb",
-      "features": "enhanced",
+      "features": "demand_v2",
       "loss": "regression_l1",
-      "leaves": 31
+      "leaves": 31,
+      "max_iterations": 6500,
+      "learning_rate": 0.025,
+      "min_child_samples": 10,
+      "reg_lambda": 2,
+      "colsample_bytree": 1.0,
+      "patience": 400,
+      "open_only": true
     }
   ],
   "iterations": {
-    "cat_mae_depth8": 2140,
-    "lgb_mae_leaves31": 2377
+    "cat_mae_long_d6": 2983,
+    "smooth_residual": 4054,
+    "lgb_l1_31": 2847
   },
-  "cv_mae": 102.60043428516393,
+  "cv_mae": 92.53638665633036,
   "fold_mae": [
-    103.2967569034758,
-    106.12368826243646,
-    98.302984812948
+    91.43873080982502,
+    92.56122752136797,
+    93.62457028110593
   ],
-  "holdout_mae": 98.37496513983919,
-  "holdout_rounded_mae": 98.3786717752235,
+  "holdout_mae": 90.80430601802986,
+  "holdout_rounded_mae": 90.80523627075351,
   "ensemble": {
-    "models": [
-      "cat_mae_depth8",
-      "lgb_mae_leaves31"
-    ],
-    "weights": [
-      0.5,
-      0.5
-    ],
-    "fold_mae": [
-      103.2967569034758,
-      106.12368826243646,
-      98.302984812948
-    ],
-    "cv_mae": 102.60043428516393,
-    "improvement_each_fold": [
-      0.8224080581249353,
-      1.7413227796779864,
-      1.5731749382464955
-    ],
-    "accepted": true
+    "accepted": true,
+    "selection": "fixed 0.25 simplex grid on development OOF only",
+    "grid_size": 15
   },
   "closed_zero": true,
-  "refit_seconds": 69.16164559499998,
-  "reproduction_max_abs_diff": 0.0,
   "feature_columns": [
     [
       "День наблюдения",
@@ -95,18 +99,19 @@
       "rain_present",
       "snow_present",
       "day_index_squared",
-      "invalid_День наблюдения",
-      "invalid_Час",
-      "invalid_Температура воздуха, °C",
-      "invalid_Температура воздуха, К",
-      "invalid_Влажность, %",
-      "invalid_Скорость ветра, м/с",
-      "invalid_Скорость ветра, км/ч",
-      "invalid_Видимость, м",
-      "invalid_Температура точки росы, °C",
-      "invalid_Солнечная радиация, МДж/м²",
-      "invalid_Количество осадков, мм",
-      "invalid_Высота снежного покрова, см"
+      "workday",
+      "hour_workday",
+      "weekend_hour",
+      "temp_hour",
+      "temp_season",
+      "humidity_dew",
+      "relative_humidity_physical",
+      "month_index",
+      "radiation_hour",
+      "log_Количество осадков, мм",
+      "log_Высота снежного покрова, см",
+      "log_Скорость ветра, м/с",
+      "log_Солнечная радиация, МДж/м²"
     ],
     [
       "День наблюдения",
@@ -137,24 +142,77 @@
       "rain_present",
       "snow_present",
       "day_index_squared",
-      "invalid_День наблюдения",
-      "invalid_Час",
-      "invalid_Температура воздуха, °C",
-      "invalid_Температура воздуха, К",
-      "invalid_Влажность, %",
-      "invalid_Скорость ветра, м/с",
-      "invalid_Скорость ветра, км/ч",
-      "invalid_Видимость, м",
-      "invalid_Температура точки росы, °C",
-      "invalid_Солнечная радиация, МДж/м²",
-      "invalid_Количество осадков, мм",
-      "invalid_Высота снежного покрова, см"
+      "workday",
+      "hour_workday",
+      "weekend_hour",
+      "temp_hour",
+      "temp_season",
+      "humidity_dew",
+      "relative_humidity_physical",
+      "month_index",
+      "radiation_hour",
+      "log_Количество осадков, мм",
+      "log_Высота снежного покрова, см",
+      "log_Скорость ветра, м/с",
+      "log_Солнечная радиация, МДж/м²"
+    ],
+    [
+      "День наблюдения",
+      "Час",
+      "Температура воздуха, °C",
+      "Влажность, %",
+      "Скорость ветра, м/с",
+      "Видимость, м",
+      "Температура точки росы, °C",
+      "Солнечная радиация, МДж/м²",
+      "Количество осадков, мм",
+      "Высота снежного покрова, см",
+      "Сезон",
+      "Праздничный день",
+      "Работа велопроката",
+      "День недели",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "day_index_sin",
+      "day_index_cos",
+      "hour_weekday",
+      "hour_season",
+      "hour_open",
+      "temp_humidity",
+      "dew_gap",
+      "rain_present",
+      "snow_present",
+      "day_index_squared",
+      "workday",
+      "hour_workday",
+      "weekend_hour",
+      "temp_hour",
+      "temp_season",
+      "humidity_dew",
+      "relative_humidity_physical",
+      "month_index",
+      "radiation_hour",
+      "log_Количество осадков, мм",
+      "log_Высота снежного покрова, см",
+      "log_Скорость ветра, м/с",
+      "log_Солнечная радиация, МДж/м²"
     ]
   ],
   "training_rows": 7870,
   "test_rows": 1320,
+  "reproduction_max_abs_diff": 0.0,
+  "improvement": {
+    "before_cv_mae": 102.60043428516393,
+    "before_holdout_mae": 98.37496513983919,
+    "target_mae": 60,
+    "target_reached": false,
+    "note": "Same previously published holdout, not a new blind test; all new configuration selection used development folds only.",
+    "train_sha256": "b8a30717116bdd343f4e53ff25cf551afb1ce440cae5199d38fe2242e5cecb68"
+  },
   "holdout_complete_plausible_rows": 1509,
-  "holdout_complete_plausible_mae": 95.94842922179022,
-  "fold_mean_mae": 102.57447665962009,
-  "fold_std_mae": 3.233379777076239
+  "holdout_complete_plausible_mae": 88.79045874879193,
+  "fold_mean_mae": 92.54150953743299,
+  "fold_std_mae": 0.8924741444323013
 }

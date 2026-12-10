@@ -93,7 +93,8 @@ def test_theme_without_cookies_across_redirect_links_forms_and_charts(address):
         markup=r.read().decode();assert 'action="/predict?theme=light"' in markup
     with urlopen(Request(address+'/predict?theme=light',data=urlencode(web.DEFAULT).encode())) as r:
         markup=r.read().decode();assert 'data-theme="light"' in markup
-    assert '1090.0' in markup
+    expected=predict_frame(pd.DataFrame([web.DEFAULT]))[TARGET].iloc[0]
+    assert f'{expected:.1f}' in markup
     with urlopen(address+'/errors.png?theme=light') as r:light=r.read()
     with urlopen(address+'/errors.png?theme=dark') as r:dark=r.read()
     assert light==(ROOT/'reports/errors.png').read_bytes()

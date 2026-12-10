@@ -18,20 +18,28 @@ from .baseline import MedianModel
 
 def build(spec,iterations=None):
     if spec['kind']=='cat':
-        return CatBoostRegressor(iterations=iterations or 2400,depth=spec['depth'],learning_rate=.04,loss_function=spec['loss'],eval_metric='MAE',random_seed=2026,thread_count=4,l2_leaf_reg=5,verbose=False,allow_writing_files=False)
+        return CatBoostRegressor(iterations=iterations or spec.get('max_iterations',2400),depth=spec['depth'],learning_rate=spec.get('learning_rate',.04),loss_function=spec['loss'],eval_metric='MAE',random_seed=2026,thread_count=spec.get('thread_count',4),l2_leaf_reg=spec.get('l2_leaf_reg',5),verbose=False,allow_writing_files=False)
     if spec['kind']=='lgb':
-        return LGBMRegressor(n_estimators=iterations or 2400,objective=spec['loss'],learning_rate=.035,num_leaves=spec['leaves'],min_child_samples=25,reg_lambda=3,colsample_bytree=.9,random_state=2026,n_jobs=4,verbosity=-1,deterministic=True,force_col_wise=True)
+        return LGBMRegressor(n_estimators=iterations or spec.get('max_iterations',2400),objective=spec['loss'],learning_rate=spec.get('learning_rate',.035),num_leaves=spec['leaves'],min_child_samples=spec.get('min_child_samples',25),reg_lambda=spec.get('reg_lambda',3),colsample_bytree=spec.get('colsample_bytree',.9),random_state=2026,n_jobs=4,verbosity=-1,deterministic=True,force_col_wise=True)
     return ExtraTreesRegressor(n_estimators=350,min_samples_leaf=2,max_features=.9,n_jobs=4,random_state=2026)
 
 def fit(spec,train,y,valid=None,yvalid=None,iterations=None):
+    if spec.get('open_only'):
+        keep = np.asarray(train[OPEN] == 1)
+        train, y = train.iloc[np.flatnonzero(keep)], np.asarray(y)[keep]
+    if spec['kind'] == 'smoothcat':
+        from .smooth import SmoothResidual
+        model = SmoothResidual(iterations or 7000, spec.get('thread_count',2))
+        model.fit(train, y, valid, yvalid)
+        return model, int(model.tree_count_)
     model=build(spec,iterations)
     yy=np.log1p(y) if spec.get('log_target') else y
     yv=np.log1p(yvalid) if spec.get('log_target') and yvalid is not None else yvalid
     if valid is not None and spec['kind']=='cat':
-        model.fit(train,yy,eval_set=(valid,yv),early_stopping_rounds=160)
+        model.fit(train,yy,eval_set=(valid,yv),early_stopping_rounds=spec.get('patience',160))
     elif valid is not None and spec['kind']=='lgb':
         # log target candidates use CatBoost only; all selection uses original-scale MAE.
-        model.fit(train.to_numpy(),yy,eval_set=[(valid.to_numpy(),yv)],eval_metric='mae',callbacks=[early_stopping(160,first_metric_only=True,verbose=False),log_evaluation(0)])
+        model.fit(train.to_numpy(),yy,eval_set=[(valid.to_numpy(),yv)],eval_metric='mae',callbacks=[early_stopping(spec.get('patience',160),first_metric_only=True,verbose=False),log_evaluation(0)])
     elif spec['kind']=='lgb':model.fit(train.to_numpy(),yy)
     else: model.fit(train,yy)
     best=model.tree_count_ if spec['kind']=='cat' else (model.best_iteration_ if spec['kind']=='lgb' and valid is not None else 350)

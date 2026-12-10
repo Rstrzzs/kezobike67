@@ -1,0 +1,13 @@
+{
+  "old_mae": 98.3749651398392,
+  "new_mae": 90.80430601802986,
+  "absolute_reduction": 7.570659121809342,
+  "relative_reduction_percent": 7.695717209198206,
+  "days_improved": 37,
+  "days_total": 62,
+  "paired_day_bootstrap_gain_95_percentile": [
+    3.0788741122194803,
+    12.354165633793578
+  ],
+  "note": "Descriptive paired bootstrap on the same previously published holdout; not a new blind test, not used to select the model."
+}

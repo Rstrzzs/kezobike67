@@ -1,0 +1,451 @@
+[
+  {
+    "name": "cat_Huber",
+    "fold": 0,
+    "mae": 101.37447592294848,
+    "iterations": 1508,
+    "seconds": 11.804156303405762,
+    "spec": {
+      "name": "cat_Huber",
+      "kind": "cat",
+      "depth": 7,
+      "loss_function": "Huber:delta=100",
+      "iterations": 6500,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new"
+    },
+    "experiment": "cat_Huber",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_RMSE",
+    "fold": 0,
+    "mae": 108.51094675773476,
+    "iterations": 6480,
+    "seconds": 43.648271560668945,
+    "spec": {
+      "name": "cat_RMSE",
+      "kind": "cat",
+      "depth": 7,
+      "loss_function": "RMSE",
+      "iterations": 6500,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new"
+    },
+    "experiment": "cat_RMSE",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_Tweedie",
+    "fold": 0,
+    "mae": 124.46717640654225,
+    "iterations": 186,
+    "seconds": 2.9887332916259766,
+    "spec": {
+      "name": "cat_Tweedie",
+      "kind": "cat",
+      "depth": 7,
+      "loss_function": "Tweedie:variance_power=1.3",
+      "iterations": 6500,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new"
+    },
+    "experiment": "cat_Tweedie",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_log_long",
+    "fold": 0,
+    "mae": 107.79626210657382,
+    "iterations": 3721,
+    "seconds": 29.924187421798706,
+    "spec": {
+      "name": "cat_log_long",
+      "kind": "cat",
+      "depth": 7,
+      "loss_function": "RMSE",
+      "iterations": 6500,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new",
+      "log": true
+    },
+    "experiment": "cat_log_long",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_mae_long_d4",
+    "fold": 0,
+    "mae": 104.96493443132013,
+    "iterations": 3493,
+    "seconds": 5.864654064178467,
+    "spec": {
+      "name": "cat_mae_long_d4",
+      "kind": "cat",
+      "depth": 4,
+      "loss_function": "MAE",
+      "iterations": 10000,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new"
+    },
+    "experiment": "cat_mae_long_d4",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_mae_long_d6",
+    "fold": 0,
+    "mae": 97.00299019485351,
+    "iterations": 6208,
+    "seconds": 22.853219032287598,
+    "spec": {
+      "name": "cat_mae_long_d6",
+      "kind": "cat",
+      "depth": 6,
+      "loss_function": "MAE",
+      "iterations": 10000,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new"
+    },
+    "experiment": "cat_mae_long_d6",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_mae_long_d8",
+    "fold": 0,
+    "mae": 100.35563271577709,
+    "iterations": 1616,
+    "seconds": 25.019779920578003,
+    "spec": {
+      "name": "cat_mae_long_d8",
+      "kind": "cat",
+      "depth": 8,
+      "loss_function": "MAE",
+      "iterations": 10000,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "new"
+    },
+    "experiment": "cat_mae_long_d8",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "cat_small",
+    "fold": 0,
+    "mae": 98.40800438297254,
+    "iterations": 4582,
+    "seconds": 36.12587761878967,
+    "spec": {
+      "name": "cat_small",
+      "kind": "cat",
+      "depth": 6,
+      "loss_function": "MAE",
+      "iterations": 10000,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 5,
+      "mode": "small"
+    },
+    "experiment": "cat_small",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "clean_only",
+    "mae": 98.5321155132692,
+    "iterations": 2602,
+    "seconds": 8.561415195465088,
+    "experiment": "clean_only",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "hour_ratio",
+    "mae": 115.5336360133722,
+    "iterations": 2313,
+    "seconds": 18.649835109710693,
+    "experiment": "hour_ratio",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "lgb_l1_15",
+    "fold": 0,
+    "mae": 103.43060058181997,
+    "iterations": 2213,
+    "seconds": 12.742805242538452,
+    "spec": {
+      "name": "lgb_l1_15",
+      "kind": "lgb",
+      "objective": "regression_l1",
+      "num_leaves": 15,
+      "min_child_samples": 10,
+      "n_estimators": 6500,
+      "learning_rate": 0.025,
+      "reg_lambda": 2,
+      "mode": "new"
+    },
+    "experiment": "lgb_l1_15",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "lgb_l1_31",
+    "fold": 0,
+    "mae": 100.62035188529556,
+    "iterations": 2403,
+    "seconds": 25.379770040512085,
+    "spec": {
+      "name": "lgb_l1_31",
+      "kind": "lgb",
+      "objective": "regression_l1",
+      "num_leaves": 31,
+      "min_child_samples": 10,
+      "n_estimators": 6500,
+      "learning_rate": 0.025,
+      "reg_lambda": 2,
+      "mode": "new"
+    },
+    "experiment": "lgb_l1_31",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "lgb_l1_63",
+    "fold": 0,
+    "mae": 100.3393846097224,
+    "iterations": 1263,
+    "seconds": 58.28094530105591,
+    "spec": {
+      "name": "lgb_l1_63",
+      "kind": "lgb",
+      "objective": "regression_l1",
+      "num_leaves": 63,
+      "min_child_samples": 15,
+      "n_estimators": 6500,
+      "learning_rate": 0.025,
+      "reg_lambda": 2,
+      "mode": "new"
+    },
+    "experiment": "lgb_l1_63",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "mlp_0.5",
+    "mae": 129.2041157343792,
+    "epoch": 500,
+    "seconds": 46.39470028877258,
+    "experiment": "mlp_0.5",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "mlp_0",
+    "mae": 152.1477466691176,
+    "epoch": 330,
+    "seconds": 40.59371757507324,
+    "experiment": "mlp_0",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "mlp_1",
+    "mae": 127.16397155269355,
+    "epoch": 120,
+    "seconds": 28.253029108047485,
+    "experiment": "mlp_1",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "residual_0.5",
+    "mae": 96.75687297974022,
+    "iterations": 1824,
+    "seconds": 26.76480269432068,
+    "experiment": "residual_0.5",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "residual_0",
+    "mae": 94.11778756900422,
+    "iterations": 4054,
+    "seconds": 64.4412910938263,
+    "experiment": "residual_0",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "rush_d5",
+    "fold": 0,
+    "mae": 99.78463965249509,
+    "iterations": 5198,
+    "seconds": 40.99041724205017,
+    "spec": {
+      "name": "rush_d5",
+      "depth": 5,
+      "learning_rate": 0.05,
+      "iterations": 12000,
+      "l2_leaf_reg": 3
+    },
+    "experiment": "rush_d5",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "rush_d7",
+    "fold": 0,
+    "mae": 98.27777232712059,
+    "iterations": 825,
+    "seconds": 15.374715805053711,
+    "spec": {
+      "name": "rush_d7",
+      "depth": 7,
+      "learning_rate": 0.05,
+      "iterations": 9000,
+      "l2_leaf_reg": 3
+    },
+    "experiment": "rush_d7",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "rush_dedup",
+    "fold": 0,
+    "mae": 98.70867036497837,
+    "iterations": 2878,
+    "seconds": 23.31017756462097,
+    "spec": {
+      "name": "rush_dedup",
+      "depth": 6,
+      "learning_rate": 0.035,
+      "iterations": 10000,
+      "l2_leaf_reg": 5,
+      "dedup": true
+    },
+    "experiment": "rush_dedup",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "rush_depthwise",
+    "fold": 0,
+    "mae": 101.00228942231657,
+    "iterations": 2122,
+    "seconds": 57.615758657455444,
+    "spec": {
+      "name": "rush_depthwise",
+      "depth": 7,
+      "grow_policy": "Depthwise",
+      "min_data_in_leaf": 15,
+      "learning_rate": 0.04,
+      "iterations": 6500,
+      "l2_leaf_reg": 5
+    },
+    "experiment": "rush_depthwise",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_0.5_0.1",
+    "mae": 115.11872659703658,
+    "seconds": 2.0878965854644775,
+    "experiment": "smooth_0.5_0.1",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_0.5_20",
+    "mae": 134.76547296207707,
+    "seconds": 2.3878557682037354,
+    "experiment": "smooth_0.5_20",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_0.5_2",
+    "mae": 117.98589508148952,
+    "seconds": 0.7347328662872314,
+    "experiment": "smooth_0.5_2",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_0_0.1",
+    "mae": 112.98684554007741,
+    "seconds": 0.8201498985290527,
+    "experiment": "smooth_0_0.1",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_0_20",
+    "mae": 128.63061723193027,
+    "seconds": 0.7177388668060303,
+    "experiment": "smooth_0_20",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_0_2",
+    "mae": 112.77193219124283,
+    "seconds": 0.6386780738830566,
+    "experiment": "smooth_0_2",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_1_0.1",
+    "mae": 126.61476502259957,
+    "seconds": 0.5835840702056885,
+    "experiment": "smooth_1_0.1",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_1_20",
+    "mae": 149.2232299010004,
+    "seconds": 0.5413331985473633,
+    "experiment": "smooth_1_20",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "smooth_1_2",
+    "mae": 130.52779034296944,
+    "seconds": 0.5824329853057861,
+    "experiment": "smooth_1_2",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "sqrt_mae",
+    "mae": 98.09336131562156,
+    "iterations": 4905,
+    "seconds": 33.61451506614685,
+    "experiment": "sqrt_mae",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "svr_0.2_1500",
+    "mae": 134.53388710643677,
+    "seconds": 2.502208948135376,
+    "experiment": "svr_0.2_1500",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "svr_0.2_300",
+    "mae": 143.8047458126616,
+    "seconds": 1.3981473445892334,
+    "experiment": "svr_0.2_300",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "svr_0.7_1500",
+    "mae": 132.4382471821509,
+    "seconds": 5.138737440109253,
+    "experiment": "svr_0.7_1500",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "svr_0.7_300",
+    "mae": 134.28846262220543,
+    "seconds": 1.721102237701416,
+    "experiment": "svr_0.7_300",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "svr_1.5_1500",
+    "mae": 145.45252805563544,
+    "seconds": 8.982671737670898,
+    "experiment": "svr_1.5_1500",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  },
+  {
+    "name": "svr_1.5_300",
+    "mae": 145.47380423465006,
+    "seconds": 2.118302822113037,
+    "experiment": "svr_1.5_300",
+    "evaluation": "development fold 1 only; not full CV or holdout"
+  }
+]

@@ -21,6 +21,22 @@ RAW = ['id',DAY,HOUR,TEMP,HUM,WIND,VIS,DEW,SOLAR,RAIN,SNOW,SEASON,HOLIDAY,OPEN,K
 BOUNDS = {DAY:(1,365),HOUR:(0,23),TEMP:(-60,60),KELVIN:(213.15,333.15),HUM:(0,100),WIND:(0,60),KMH:(0,216),VIS:(0,20000),DEW:(-80,60),SOLAR:(0,10),RAIN:(0,300),SNOW:(0,300)}
 
 def features(frame, mode='enhanced', include_id=False):
+    if mode == 'demand_v2':
+        x = features(frame, 'enhanced', include_id).replace(-999, np.nan)
+        x = x.drop(columns=[c for c in x if c.startswith('invalid_')])
+        wd, h, t = x[WEEKDAY], x[HOUR], x[TEMP]
+        x['workday'] = ((wd < 5) & (x[HOLIDAY] == 0)).astype(float)
+        x['hour_workday'] = h + 24*x['workday']
+        x['weekend_hour'] = h*(1-x['workday'])
+        x['temp_hour'] = t*h
+        x['temp_season'] = t*x[SEASON]
+        x['humidity_dew'] = t-(100-x[HUM])/5
+        x['relative_humidity_physical'] = 100*np.exp(17.625*x[DEW]/(243.04+x[DEW])-17.625*t/(243.04+t))
+        x['month_index'] = (x[DAY]-1)/30.4375
+        x['radiation_hour'] = x[SOLAR]/np.maximum(np.sin(np.pi*(h-6)/12), .05)
+        for c in [RAIN, SNOW, WIND, SOLAR]:
+            x['log_'+c] = np.log1p(x[c])
+        return x.fillna(-999).astype(float)
     x = frame[RAW].copy()
     for c in set(RAW)-set(CATEGORIES):
         x[c] = pd.to_numeric(x[c], errors='coerce').replace([np.inf,-np.inf],np.nan)
