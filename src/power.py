@@ -60,6 +60,7 @@ def search(a, x, y, folds, previous, refined, calibrated):
             p[va] = postprocess(model.predict(x.iloc[va]), a.iloc[va])
             ns.append(n)
             print(kind, power, float(np.mean(abs(p[va] - y[va]))), n, flush=True)
+        np.savez(ROOT / "reports" / ("context_power_" + kind + "_" + str(power) + ".npz"), p=p, iterations=ns)
         predictions.append(p)
         specs.append(dict(kind=kind, power=power, iterations=int(np.median(ns))))
     dev = folds['development_indices']

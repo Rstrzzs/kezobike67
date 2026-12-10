@@ -4,6 +4,10 @@
 
 Сравнение с предыдущей версией и ограничения: [improvement_report.md](reports/improvement_report.md).
 
+## Экспериментальная версия с CV 79.54
+
+[submission_small_trees.csv](submissions/submission_small_trees.csv) опубликован по просьбе пользователя. OOF улучшилась с 80.08 до 79.54, а MAE на отложенных днях выросла с 76.85 до 77.47. Оценка Kaggle пока неизвестна. [Метод и воспроизведение](reports/small_trees_report.md).
+
 ## Новая отправка после 75.61129
 
 [submission_power.csv](submissions/submission_power.csv) — следующий кандидат. На прежних отложенных днях MAE изменилась с 77.00 до 76.85, OOF — с 80.78 до 80.08. Сообщённая оценка Kaggle — 75.32567. [Метод и воспроизведение](reports/power_report.md).

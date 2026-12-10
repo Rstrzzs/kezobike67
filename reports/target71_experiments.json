@@ -17,5 +17,7 @@
   "previous_holdout_mae": 76.85491219263157,
   "trial_holdout_mae": 77.467270177077,
   "recommended_submission": "submissions/submission_power.csv",
-  "note": "Trial improved development OOF but worsened the same previously published holdout. It was not adopted. No public Kaggle score for the trial was measured."
+  "note": "Trial improved development OOF but worsened the same previously published holdout. It was not adopted. No public Kaggle score for the trial was measured.",
+  "experimental_submission": "submissions/submission_small_trees.csv",
+  "published_at_user_request": true
 }
