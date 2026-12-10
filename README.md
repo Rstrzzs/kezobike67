@@ -4,6 +4,10 @@
 
 Сравнение с предыдущей версией и ограничения: [improvement_report.md](reports/improvement_report.md).
 
+## Следующая отправка Kaggle
+
+[submission_refined.csv](submissions/submission_refined.csv) — новая версия после результата 76.06804. На прежних отложенных днях MAE снизилась с 82.90 до 77.51, OOF — с 84.95 до 81.48. Оценка нового файла на Kaggle ещё неизвестна. [Метод и воспроизведение](reports/refined_report.md).
+
 ## Новый вариант для Kaggle
 
 [submission_context.csv](submissions/submission_context.csv) использует погоду соседних часов. На прежних отложенных днях MAE снизилась с 90.80 до 82.90, OOF — с 92.54 до 84.95. Оценка нового файла на Kaggle пока неизвестна. [Метод и воспроизведение](reports/context_report.md).

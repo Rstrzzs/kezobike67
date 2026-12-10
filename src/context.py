@@ -24,16 +24,21 @@ def context_features(frame, ctx):
 
 class ContextPredictor:
 
-    def __init__(self, models, weights, context, base, base_weight):
+    def __init__(self, models, weights, context, base, base_weight, target_transforms=None):
         self.models = models
         self.weights = weights
         self.context = context
         self.base = base
         self.base_weight = base_weight
+        self.target_transforms = target_transforms or [False] * len(models)
 
     def predict(self, frame):
         x = context_features(frame, self.context)
         result = self.base_weight * self.base.predict(frame)
-        for model, weight in zip(self.models, self.weights):
-            result += weight * postprocess(model.predict(x.to_numpy() if hasattr(model, 'booster_') else x), frame)
+        transforms = getattr(self, "target_transforms", [False] * len(self.models))
+        for model, weight, sqrt_target in zip(self.models, self.weights, transforms):
+            prediction = model.predict(x.to_numpy() if hasattr(model, "booster_") else x)
+            if sqrt_target:
+                prediction = np.maximum(prediction, 0) ** 2
+            result += weight * postprocess(prediction, frame)
         return postprocess(result, frame)

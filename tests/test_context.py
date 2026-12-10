@@ -1,0 +1,42 @@
+"""Regression checks for target decoding and saved context model compatibility."""
+import numpy as np
+import pandas as pd
+from src.pipeline import ROOT, OPEN, TARGET, load_predictor
+from src.context import ContextPredictor
+
+
+class ConstantModel:
+    def __init__(self, value):
+        self.value = value
+
+    def predict(self, frame):
+        return np.full(len(frame), self.value, dtype=float)
+
+
+def test_target_is_decoded_before_blending_and_clipped_before_squaring():
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(3)
+    frame[OPEN] = 'Да'
+    context = load_predictor(ROOT / 'models/context_pipeline.joblib').context
+    model = ContextPredictor([ConstantModel(2), ConstantModel(-1)], [.25, .25],
+        context, ConstantModel(10), .5, [True, True])
+    np.testing.assert_array_equal(model.predict(frame), np.full(3, 6.))
+
+
+def test_previous_submission_remains_reproducible():
+    frame = pd.read_csv(ROOT / 'data/test.csv')
+    expected = pd.read_csv(ROOT / 'submissions/submission_context.csv')
+    model = load_predictor(ROOT / 'models/context_pipeline.joblib')
+    np.testing.assert_allclose(model.predict(frame), expected[TARGET], atol=1e-8, rtol=0)
+
+
+def test_refined_csv_matches_batch_single_and_closed_hour_predictions():
+    frame = pd.read_csv(ROOT / 'data/test.csv')
+    expected = pd.read_csv(ROOT / 'submissions/submission_refined.csv')
+    model = load_predictor(ROOT / 'models/refined_pipeline.joblib')
+    np.testing.assert_allclose(model.predict(frame), expected[TARGET], atol=1e-8, rtol=0)
+    indices = [1, 299, 1026]
+    single = [model.predict(frame.iloc[[i]])[0] for i in indices]
+    np.testing.assert_allclose(single, expected[TARGET].iloc[indices], atol=1e-8, rtol=0)
+    closed = frame.head(3).copy()
+    closed[OPEN] = 'Нет'
+    np.testing.assert_array_equal(model.predict(closed), np.zeros(3))

@@ -1,0 +1,34 @@
+{
+  "cv_mae": 81.48470319005878,
+  "fold_mae": [
+    79.54977888319972,
+    83.49114358261176,
+    81.40249899729257
+  ],
+  "base_weight": 0.125,
+  "models": [
+    {
+      "name": "cat_sqrt",
+      "iterations": 4132,
+      "weight": 0.375
+    },
+    {
+      "name": "smooth_weather",
+      "iterations": 5479,
+      "weight": 0.125
+    },
+    {
+      "name": "lgb_extra",
+      "iterations": 5340,
+      "weight": 0.25
+    },
+    {
+      "name": "lgb_sqrt",
+      "iterations": 2599,
+      "weight": 0.125
+    }
+  ],
+  "grid_size": 3003,
+  "weight_step": 0.125,
+  "previous_public_mae": 76.06804
+}
