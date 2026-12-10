@@ -4,6 +4,10 @@
 
 Сравнение с предыдущей версией и ограничения: [improvement_report.md](reports/improvement_report.md).
 
+## Отдельный кандидат с поправкой по уровню спроса
+
+[submission_demand_bias.csv](submissions/submission_demand_bias.csv) — новая версия с зависимой от спроса поправкой. На прежних отложенных днях MAE 75.38 против 75.90 у постоянной поправки по часу. Оценка Kaggle пока неизвестна. [Метод и воспроизведение](reports/demand_bias_report.md).
+
 ## Отдельный кандидат с поправкой по часу
 
 [submission_hour_bias.csv](submissions/submission_hour_bias.csv) — новый вариант для следующей отправки. Локальная MAE на прежних отложенных днях снизилась с 76.67 до 75.90. Оценка Kaggle пока неизвестна. Родительский histogram-файл сохранён. [Метод и воспроизведение](reports/hour_bias_report.md).

@@ -1,0 +1,27 @@
+{
+  "grouping": "three",
+  "power": 1,
+  "alpha": 0.0015,
+  "diagnostic_cv_mae": 77.84606143123764,
+  "fold_mae": [
+    75.3837858933668,
+    79.8656636867536,
+    78.2854065980562
+  ],
+  "grid_size": 45,
+  "target_public_mae": 71,
+  "public_mae": null,
+  "previous_holdout_mae": 76.66838073290009,
+  "holdout_mae": 75.38307948478985,
+  "previous_hour_bias_holdout_mae": 75.89812545815793,
+  "coefficient_count": 144,
+  "nonzero_coefficients": 15,
+  "holdout_rows": 1566,
+  "test_rows": 1320,
+  "same_previously_published_holdout": true,
+  "serialization_max_difference": 0.0,
+  "meta_fit_rows": 6117,
+  "cli_max_abs_difference": 0.0,
+  "closed_zero_check": true,
+  "csv_check": "1320 unique ids, correct template columns and order, finite nonnegative predictions"
+}

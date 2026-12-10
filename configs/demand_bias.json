@@ -1,0 +1,14 @@
+{
+  "grouping": "three",
+  "power": 1,
+  "alpha": 0.0015,
+  "diagnostic_cv_mae": 77.84606143123764,
+  "fold_mae": [
+    75.3837858933668,
+    79.8656636867536,
+    78.2854065980562
+  ],
+  "grid_size": 45,
+  "target_public_mae": 71,
+  "public_mae": null
+}

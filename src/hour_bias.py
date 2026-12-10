@@ -7,10 +7,6 @@ import pandas as pd
 from .pipeline import *
 from .hour_bias_model import group_keys, fit_offsets, HourBiasPredictor
 from .context import context_features
-from .refine import fit_model, predict_model
-from .power import fit as fit_power
-from .small_trees import fit as fit_small
-from .histogram import fit as fit_histogram
 
 
 def load_oof(a, previous, refined, calibrated, power, small, histogram):
@@ -69,26 +65,12 @@ def main():
         return
     config = json.loads((ROOT/'configs/hour_bias.json').read_text())
     dev = np.array(folds['development_indices'])
-    opened = dev[a.iloc[dev][OPEN].to_numpy() == 'Да']
     hold = folds['holdout_indices']
     offsets = fit_offsets(a.iloc[dev], y[dev], p[dev], config['mode'], config['prior'])
     base = load_predictor(ROOT/'models/histogram_pipeline.joblib')
     x = context_features(a, base.context)
-    hp = refined['base_weight']*previous.holdout_prediction.iloc[hold].to_numpy()
-    for spec in refined['models']:
-        model, _ = fit_model(spec['name'], spec['iterations'], x.iloc[opened], y[opened])
-        hp += spec['weight']*predict_model(model, spec['name'], x.iloc[hold], a.iloc[hold])
-        print('Validated base',spec['name'],flush=True)
-    hp = power['base_weight']*postprocess(calibrated['scale']*hp+calibrated['offset'], a.iloc[hold])
-    for spec in power['models']:
-        model, _ = fit_power(spec, x.iloc[opened], y[opened])
-        hp += spec['weight']*postprocess(model.predict(x.iloc[hold]), a.iloc[hold])
-    model, _ = fit_small(small['iterations'], x.iloc[opened], y[opened])
-    hp = histogram['base_weight']*(small['base_weight']*hp
-        + small['weight']*postprocess(model.predict(x.iloc[hold]), a.iloc[hold]))
-    for spec in histogram['models']:
-        model = fit_histogram(spec['leaves'], spec['iterations'], x.iloc[opened], y[opened])
-        hp += spec['weight']*postprocess(model.predict(x.iloc[hold]), a.iloc[hold])
+    from .holdout import histogram_holdout
+    hp = histogram_holdout(a, x, y, folds, previous, configs)
     old_score = float(np.mean(abs(hp-y[hold])))
     expected = json.loads((ROOT/'reports/histogram_validation.json').read_text())['holdout_mae']
     np.testing.assert_allclose(old_score, expected, rtol=0, atol=1e-8)

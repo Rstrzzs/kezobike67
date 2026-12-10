@@ -125,3 +125,58 @@ def test_hour_bias_predictor_loads_in_separate_cli_process(tmp_path):
     actual = pd.read_csv(tmp_path / 'output.csv')
     np.testing.assert_array_equal(actual.id, expected.id)
     np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)
+
+def test_demand_bias_features_accept_float_hours_and_ignore_invalid_hours():
+    from src.demand_bias_model import design
+    from src.pipeline import HOUR, WEEKDAY, HOLIDAY
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(3).copy()
+    frame[HOUR] = [8, 8.0, 99]
+    frame[WEEKDAY] = 'Понедельник'
+    frame[HOLIDAY] = 'Нет'
+    x, valid = design(frame, np.array([100., 200., 300.]), 'three', 1)
+    assert x.shape == (3, 144)
+    np.testing.assert_array_equal(valid, [True, True, False])
+    assert x[0, 24] == 1 and x[1, 24] == 1
+    assert x[0, 96] == .1 and x[1, 96] == .2
+    assert x[2].nnz == 0
+
+
+def test_demand_bias_predictor_loads_in_separate_cli_process(tmp_path):
+    import subprocess
+    import sys
+    frame = pd.read_csv(ROOT / 'data/test.csv').head(4)
+    expected = pd.read_csv(ROOT / 'submissions/submission_demand_bias.csv').head(4)
+    frame.to_csv(tmp_path / 'input.csv', index=False)
+    subprocess.run([sys.executable, '-m', 'src.infer', '--model',
+        str(ROOT / 'models/demand_bias_pipeline.joblib'), '--input', str(tmp_path / 'input.csv'),
+        '--output', str(tmp_path / 'output.csv')], cwd=ROOT, check=True, timeout=60)
+    actual = pd.read_csv(tmp_path / 'output.csv')
+    np.testing.assert_array_equal(actual.id, expected.id)
+    np.testing.assert_allclose(actual[TARGET], expected[TARGET], atol=1e-8, rtol=0)
+
+
+def test_holdout_cache_requires_matching_fingerprint(tmp_path, monkeypatch):
+    import json
+    import pytest
+    from types import SimpleNamespace
+    from src import holdout
+    reports = tmp_path / 'reports'
+    reports.mkdir()
+    (reports / 'histogram_validation.json').write_text(json.dumps({'holdout_mae': 0.}))
+    monkeypatch.setattr(holdout, 'ROOT', tmp_path)
+    monkeypatch.setattr(holdout, 'fingerprint', lambda: 'current')
+    path = reports / 'context_histogram_holdout.npz'
+    np.savez(path, prediction=[1., 2.], indices=[0, 1], fingerprint='current')
+    a = pd.DataFrame({'Работа велопроката': ['Да'] * 3})
+    y = np.array([1., 2., 3.])
+    folds = {'holdout_indices': [0, 1], 'development_indices': [2]}
+    np.testing.assert_array_equal(holdout.histogram_holdout(a, a, y, folds, None, None), [1., 2.])
+    np.savez(path, prediction=[1., 2.], indices=[0, 1], fingerprint='stale')
+    def recompute(*args, **kwargs):
+        raise RuntimeError('training requested')
+    monkeypatch.setattr(holdout, 'fit_model', recompute)
+    configs = {'refined': {'base_weight': 1., 'models': [{'name': 'fake', 'iterations': 1}]},
+               'calibrated': {}, 'power': {}, 'small_trees': {}, 'histogram': {}}
+    previous = SimpleNamespace(holdout_prediction=pd.Series([1., 2., 3.]))
+    with pytest.raises(RuntimeError, match='training requested'):
+        holdout.histogram_holdout(a, a, y, folds, previous, configs)
