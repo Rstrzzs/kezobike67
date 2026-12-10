@@ -34,13 +34,13 @@ def fields(values=DEFAULT):
                 control=f'<input required type="number" aria-label="{esc(labels.get(c,c))}" name="{esc(c)}" value="{esc(value)}" min="{lo}" max="{hi}" step="{step}">'
             controls.append('<label>'+esc(labels.get(c,c))+control+'</label>')
         help_note='<p class="field-help">'+icon('info')+'Номер дня — индекс из соревнования. Точная дата неизвестна.</p>' if i==1 else '<p class="field-help">'+icon('info')+'Температура в K и скорость в км/ч рассчитываются автоматически.</p>' if i==2 else ''
-        sections.append(f'<section class="form-section"><h3 class="form-section-title">{icon(symbol)}{title}<span class="section-num">0{i}</span></h3><div class="grid">'+''.join(controls)+'</div>'+help_note+'</section>')
+        sections.append(f'<section class="form-section"><h3 class="form-section-title">{icon(symbol)}{title}</h3><div class="grid">'+''.join(controls)+'</div>'+help_note+'</section>')
     return ''.join(sections)
 
 def hour_page(message='',values=DEFAULT,prediction=None):
     examples=json.loads((ROOT/'configs/example_scenarios.json').read_text())
     presets='<form class="example-form" action="/example" method="post"><span>Попробуйте пример</span>'+''.join('<button name="key" value="'+esc(example['key'])+'" data-example="'+esc(json.dumps(example['values'],ensure_ascii=False))+'">'+esc(example['label'])+'</button>' for example in examples)+'</form><p class="example-source" role="status">Примеры из данных организаторов. Это не текущая погода.</p>'
-    return hero()+'''<div class="section-heading"><div><h2>Прогноз на час</h2><p>Ваш сценарий. Погода и календарь.</p></div><span class="step-pill">14 параметров</span></div>'''+message+presets+'<div class="forecast-layout"><form class="forecast-form" method="post" action="/predict">'+fields(values)+'<div class="form-actions"><span>Начальные значения — пример сценария,<br>а не текущая погода.</span><button>Рассчитать спрос '+icon('arrow')+'</button></div></form><aside class="forecast-aside">'+result_card(prediction,values)+model_note()+'</aside></div><div class="explain-note">'+icon('info')+'Количество аренд — ориентир для планирования спроса. Оно не определяет необходимое число велосипедов.</div>'
+    return hero()+'''<div class="section-heading"><div><h2>Прогноз на час</h2><p>Ваш сценарий. Погода и календарь.</p></div></div>'''+message+presets+'<div class="forecast-layout"><form class="forecast-form" method="post" action="/predict">'+fields(values)+'<div class="form-actions"><span>Начальные значения — пример сценария,<br>а не текущая погода.</span><button>Рассчитать спрос '+icon('arrow')+'</button></div></form><aside class="forecast-aside">'+result_card(prediction,values)+model_note()+'</aside></div><div class="explain-note">'+icon('info')+'Количество аренд — ориентир для планирования спроса. Оно не определяет необходимое число велосипедов.</div>'
 
 def scenario_page(message='',values=DEFAULT,alternative=None):
     alt=alternative or {HOUR:18,TEMP:20,RAIN:0}

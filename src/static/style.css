@@ -20,3 +20,12 @@ html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0
 
 /* A shared inline line box keeps both weights on the same baseline. */
 .brand-wordmark{display:inline-block;white-space:nowrap;line-height:1;font-size:inherit}.brand-wordmark strong,.brand-wordmark>span{display:inline;font-family:inherit;font-size:inherit;line-height:inherit;vertical-align:baseline;letter-spacing:inherit}.brand-wordmark strong{font-weight:800}.brand-wordmark>span{font-weight:400}
+
+/* Keep the primary action reachable while editing a long forecast form. */
+.forecast-form .form-actions{position:sticky;bottom:16px;z-index:20;border:1px solid #cad6c0;border-radius:16px;padding:16px 20px;background:#f4f6f1f5;box-shadow:0 12px 40px #10201518;backdrop-filter:blur(16px)}
+html[data-theme=dark] .forecast-form .form-actions{background:#15231bf5;border-color:#354a34;box-shadow:0 12px 40px #0005}
+input:focus-visible,select:focus-visible{outline:2px solid #83ab5c;outline-offset:3px}
+.form-section:focus-within .form-section-title{color:#547c38}
+html[data-theme=dark] .form-section:focus-within .form-section-title{color:#c1df94}
+@media(max-width:700px){.forecast-form .form-actions{bottom:calc(80px + env(safe-area-inset-bottom));padding:12px;gap:12px}.forecast-form .form-actions>span{display:none}.forecast-form .form-actions button{width:100%;min-height:48px}.grid input,.grid select{min-height:46px;font-size:16px}}
+@media(prefers-reduced-transparency:reduce){.forecast-form .form-actions{backdrop-filter:none}}
