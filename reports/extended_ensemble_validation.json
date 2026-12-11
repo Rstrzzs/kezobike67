@@ -1,0 +1,66 @@
+{
+  "correction": {
+    "grouping": "three",
+    "power": 1.5,
+    "alpha": 0.002
+  },
+  "diagnostic_cv_mae": 74.02885434460957,
+  "valid_hour_cv_mae": 73.4937183436186,
+  "fold_mae": [
+    72.12645479619512,
+    74.23808081593802,
+    75.7454648267
+  ],
+  "weights": {
+    "analog": 0,
+    "normalized": 0,
+    "histogram": 0.25
+  },
+  "base_weight": 0.75,
+  "models": [
+    {
+      "kind": "histogram",
+      "weight": 0.25,
+      "iterations": 1200
+    }
+  ],
+  "previous_cv": {
+    "diagnostic_cv_mae": 75.97704095695462,
+    "valid_hour_cv_mae": 75.25908109071611,
+    "fold_mae": [
+      73.81233364503572,
+      77.83271959664039,
+      76.28160094476529
+    ]
+  },
+  "raw_blend_cv": {
+    "diagnostic_cv_mae": 74.35272035978613,
+    "valid_hour_cv_mae": 73.81799587850949,
+    "fold_mae": [
+      72.40467421589172,
+      74.976584376412,
+      75.69301741662724
+    ]
+  },
+  "weight_grid_size": 45,
+  "correction_grid_size": 25,
+  "selection_metric": "valid_hour_cv_mae",
+  "input_signature": "be5a388fb66452f9c2a4493f75644ee8c1a58537a087082b42ccf1261bb47e04",
+  "target_public_mae": 72.5,
+  "public_mae": null,
+  "holdout_mae": 73.20051707394249,
+  "previous_holdout_mae": 73.57757883905165,
+  "valid_hour_holdout_mae": 72.85591747995728,
+  "previous_valid_hour_holdout_mae": 73.15970800016662,
+  "same_previously_published_holdout": true,
+  "holdout_rows": 1566,
+  "test_rows": 1320,
+  "accepted": true,
+  "serialization_max_difference": 0.0,
+  "model_bytes": 57953208,
+  "csv_check": "1320 unique ids, correct template columns and order, finite nonnegative predictions",
+  "changed_predictions": 1272,
+  "mean_abs_prediction_change": 13.17705600313213,
+  "tests_passed": 44,
+  "fresh_cli_reproduction": true
+}
