@@ -1,0 +1,434 @@
+[
+  {
+    "mode": "global",
+    "weather": "wet",
+    "alpha": 0.001,
+    "diagnostic_cv_mae": 73.96607793372374,
+    "valid_hour_cv_mae": 73.43086216600992,
+    "fold_mae": [
+      71.9390869112407,
+      73.94866368896389,
+      76.04008199811047
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "wet",
+    "alpha": 0.0015,
+    "diagnostic_cv_mae": 73.98838581694457,
+    "valid_hour_cv_mae": 73.45319839469865,
+    "fold_mae": [
+      72.04228109835789,
+      73.9633578313833,
+      75.98809612502906
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "wet",
+    "alpha": 0.003,
+    "diagnostic_cv_mae": 73.99195798375403,
+    "valid_hour_cv_mae": 73.45677510047483,
+    "fold_mae": [
+      72.03374145017172,
+      74.03009807266768,
+      75.93957095029516
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "wet",
+    "alpha": 0.002,
+    "diagnostic_cv_mae": 73.99693093267227,
+    "valid_hour_cv_mae": 73.4617543682608,
+    "fold_mae": [
+      72.05008754922832,
+      73.98869946778252,
+      75.98027072811806
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "wet",
+    "alpha": 0.0005,
+    "diagnostic_cv_mae": 74.00985948561052,
+    "valid_hour_cv_mae": 73.47469934883938,
+    "fold_mae": [
+      71.92073599354107,
+      73.85878257499714,
+      76.28312859916272
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "wet",
+    "alpha": 0.006,
+    "diagnostic_cv_mae": 74.01557189868757,
+    "valid_hour_cv_mae": 73.48041902038285,
+    "fold_mae": [
+      72.03514576493448,
+      74.21302596324841,
+      75.82333444979999
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "wet",
+    "alpha": 0.006,
+    "diagnostic_cv_mae": 74.02885434460957,
+    "valid_hour_cv_mae": 73.4937183436186,
+    "fold_mae": [
+      72.12645479619512,
+      74.23808081593802,
+      75.7454648267
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "wet",
+    "alpha": 0.001,
+    "diagnostic_cv_mae": 74.02942925265074,
+    "valid_hour_cv_mae": 73.49429398216554,
+    "fold_mae": [
+      72.05428647519294,
+      74.0819175735539,
+      75.97958840145157
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "wet",
+    "alpha": 0.003,
+    "diagnostic_cv_mae": 74.03565973617411,
+    "valid_hour_cv_mae": 73.50053238244054,
+    "fold_mae": [
+      72.11491367318634,
+      74.23808081593802,
+      75.77781799114922
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "wet",
+    "alpha": 0.002,
+    "diagnostic_cv_mae": 74.03576601044676,
+    "valid_hour_cv_mae": 73.50063879175039,
+    "fold_mae": [
+      72.09126429620231,
+      74.19477336423608,
+      75.84627228489407
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "wet",
+    "alpha": 0.0005,
+    "diagnostic_cv_mae": 74.04338782684141,
+    "valid_hour_cv_mae": 73.50827029279104,
+    "fold_mae": [
+      72.09826832882422,
+      73.99435986326668,
+      76.06656065103365
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "wet",
+    "alpha": 0.0015,
+    "diagnostic_cv_mae": 74.05528760027855,
+    "valid_hour_cv_mae": 73.52018518665184,
+    "fold_mae": [
+      72.12233475331192,
+      74.14143776098815,
+      75.92833791838382
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "climate",
+    "alpha": 0.006,
+    "diagnostic_cv_mae": 74.13555350048378,
+    "valid_hour_cv_mae": 73.60055307656509,
+    "fold_mae": [
+      72.13279607327645,
+      74.23613185120041,
+      76.06471024241603
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "both",
+    "alpha": 0.006,
+    "diagnostic_cv_mae": 74.13555350048378,
+    "valid_hour_cv_mae": 73.60055307656509,
+    "fold_mae": [
+      72.13279607327645,
+      74.23613185120041,
+      76.06471024241603
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "climate",
+    "alpha": 0.006,
+    "diagnostic_cv_mae": 74.35565829863485,
+    "valid_hour_cv_mae": 73.82093755044444,
+    "fold_mae": [
+      72.26304088218926,
+      74.34426841356144,
+      76.49009587825601
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "climate",
+    "alpha": 0.003,
+    "diagnostic_cv_mae": 74.3846307095225,
+    "valid_hour_cv_mae": 73.84994677506891,
+    "fold_mae": [
+      72.3352129031877,
+      74.37344657240804,
+      76.47503529959093
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "both",
+    "alpha": 0.003,
+    "diagnostic_cv_mae": 74.38772474121289,
+    "valid_hour_cv_mae": 73.85304473818458,
+    "fold_mae": [
+      72.3281197928412,
+      74.37344657240804,
+      76.49161713423317
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "both",
+    "alpha": 0.006,
+    "diagnostic_cv_mae": 74.43502657010907,
+    "valid_hour_cv_mae": 73.90040667105647,
+    "fold_mae": [
+      72.25362539386494,
+      74.34426841356145,
+      76.74042573040286
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "climate",
+    "alpha": 0.003,
+    "diagnostic_cv_mae": 74.6528229858268,
+    "valid_hour_cv_mae": 74.11847982936091,
+    "fold_mae": [
+      72.54507601169549,
+      74.4166003519815,
+      77.03176916482255
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "climate",
+    "alpha": 0.002,
+    "diagnostic_cv_mae": 74.73818431675403,
+    "valid_hour_cv_mae": 74.20394962449514,
+    "fold_mae": [
+      72.59656228590646,
+      74.370338331447,
+      77.2856516112232
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "both",
+    "alpha": 0.003,
+    "diagnostic_cv_mae": 74.7454970414923,
+    "valid_hour_cv_mae": 74.21127164113271,
+    "fold_mae": [
+      72.5152347084628,
+      74.35237436586058,
+      77.40864758288505
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "climate",
+    "alpha": 0.0015,
+    "diagnostic_cv_mae": 74.8065168247374,
+    "valid_hour_cv_mae": 74.27236895904521,
+    "fold_mae": [
+      72.64873023747535,
+      74.3313891981283,
+      77.4797287781091
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "climate",
+    "alpha": 0.002,
+    "diagnostic_cv_mae": 74.84296928195639,
+    "valid_hour_cv_mae": 74.30886773450717,
+    "fold_mae": [
+      72.95873076029916,
+      74.69686135405303,
+      76.90333087721757
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "climate",
+    "alpha": 0.001,
+    "diagnostic_cv_mae": 74.87036847998442,
+    "valid_hour_cv_mae": 74.33630174727222,
+    "fold_mae": [
+      72.70218886556883,
+      74.37995011823332,
+      77.56970857496849
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "both",
+    "alpha": 0.002,
+    "diagnostic_cv_mae": 74.87076859789002,
+    "valid_hour_cv_mae": 74.33670237358685,
+    "fold_mae": [
+      72.93055165680988,
+      74.65636662371183,
+      77.05752542806628
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "climate",
+    "alpha": 0.0005,
+    "diagnostic_cv_mae": 74.87429922750174,
+    "valid_hour_cv_mae": 74.34023748938613,
+    "fold_mae": [
+      72.73579575265786,
+      74.31310653350893,
+      77.61567143676433
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "both",
+    "alpha": 0.002,
+    "diagnostic_cv_mae": 74.88128370972072,
+    "valid_hour_cv_mae": 74.34723084642366,
+    "fold_mae": [
+      72.64405553071337,
+      74.29535524626955,
+      77.7480178227799
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "both",
+    "alpha": 0.0015,
+    "diagnostic_cv_mae": 74.92319153441262,
+    "valid_hour_cv_mae": 74.38919192121048,
+    "fold_mae": [
+      72.6551662391076,
+      74.26782241254932,
+      77.89194472142393
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "both",
+    "alpha": 0.001,
+    "diagnostic_cv_mae": 75.0081606742627,
+    "valid_hour_cv_mae": 74.47426902693077,
+    "fold_mae": [
+      72.67365604584221,
+      74.28302501025048,
+      78.11546245149478
+    ]
+  },
+  {
+    "mode": "global",
+    "weather": "both",
+    "alpha": 0.0005,
+    "diagnostic_cv_mae": 75.06397587674648,
+    "valid_hour_cv_mae": 74.53015515089164,
+    "fold_mae": [
+      72.75791929188772,
+      74.10554019876501,
+      78.38020977802032
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "climate",
+    "alpha": 0.0015,
+    "diagnostic_cv_mae": 75.11202840243122,
+    "valid_hour_cv_mae": 74.5782687344235,
+    "fold_mae": [
+      73.25164725520817,
+      74.83759767526949,
+      77.27898111584541
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "both",
+    "alpha": 0.0015,
+    "diagnostic_cv_mae": 75.18252085045114,
+    "valid_hour_cv_mae": 74.64885075353368,
+    "fold_mae": [
+      73.29637837660997,
+      74.76472170203071,
+      77.52173496556743
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "climate",
+    "alpha": 0.001,
+    "diagnostic_cv_mae": 75.63639208352902,
+    "valid_hour_cv_mae": 75.10329869719996,
+    "fold_mae": [
+      73.93992355432982,
+      75.02586925731995,
+      77.97962740858327
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "both",
+    "alpha": 0.001,
+    "diagnostic_cv_mae": 75.73849754856563,
+    "valid_hour_cv_mae": 75.20553390234461,
+    "fold_mae": [
+      74.06246280065773,
+      74.95128682234218,
+      78.24109310522158
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "climate",
+    "alpha": 0.0005,
+    "diagnostic_cv_mae": 76.5872221749466,
+    "valid_hour_cv_mae": 76.05533695900054,
+    "fold_mae": [
+      74.80890532385948,
+      75.79979689627494,
+      79.1937951597003
+    ]
+  },
+  {
+    "mode": "period",
+    "weather": "both",
+    "alpha": 0.0005,
+    "diagnostic_cv_mae": 76.73051877274,
+    "valid_hour_cv_mae": 76.1988156363337,
+    "fold_mae": [
+      74.96402834389664,
+      75.66321370632946,
+      79.61036186930367
+    ]
+  }
+]

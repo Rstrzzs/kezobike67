@@ -1,0 +1,36 @@
+{
+  "mode": "global",
+  "weather": "wet",
+  "alpha": 0.001,
+  "diagnostic_cv_mae": 73.96607793372374,
+  "valid_hour_cv_mae": 73.43086216600992,
+  "fold_mae": [
+    71.9390869112407,
+    73.94866368896389,
+    76.04008199811047
+  ],
+  "grid_size": 36,
+  "previous_cv": {
+    "diagnostic_cv_mae": 74.02885434460957,
+    "valid_hour_cv_mae": 73.4937183436186,
+    "fold_mae": [
+      72.12645479619512,
+      74.23808081593802,
+      75.7454648267
+    ]
+  },
+  "input_signature": "1af41d1af938dd0e34c5d50e908d72d66fe04e7eccf1e1cfb367b3e0753fb444",
+  "target_local_mae": 72.8,
+  "public_mae": null,
+  "holdout_mae": 73.34346424347319,
+  "previous_holdout_mae": 73.20051707394249,
+  "valid_hour_holdout_mae": 72.9989559895324,
+  "previous_valid_hour_holdout_mae": 72.85591747995728,
+  "same_previously_published_holdout": true,
+  "holdout_rows": 1566,
+  "test_rows": 1320,
+  "accepted": false,
+  "target_reached": false,
+  "coefficient_count": 6,
+  "nonzero_coefficients": 4
+}

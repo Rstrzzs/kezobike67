@@ -1,0 +1,32 @@
+{
+  "target_local_mae": 72.8,
+  "best_holdout_mae": 73.20051707394249,
+  "best_submission": "submissions/submission_extended_ensemble.csv",
+  "best_submission_sha256": "fbeb047761aab21c64f481d2358d5cbee464b481b30e833e324e4cd6086fd257",
+  "new_submission_exported": false,
+  "public_mae": null,
+  "histogram_weight_combinations": 1007,
+  "histogram_calibration_options": 61,
+  "histogram_selected_previous": true,
+  "temporal_options": 144,
+  "temporal_best": {
+    "bucket": "period",
+    "group": "weekday",
+    "relative": false,
+    "length": 7,
+    "prior": 16,
+    "scale": 0.25,
+    "diagnostic_cv_mae": 74.06029569203967,
+    "valid_hour_cv_mae": 73.52535204020278,
+    "fold_mae": [
+      72.17222761916516,
+      74.27315111410675,
+      75.75866899025017
+    ]
+  },
+  "weather_options": 36,
+  "weather_best_holdout_mae": 73.34346424347319,
+  "weather_accepted": false,
+  "tests_passed": 47,
+  "temporal_reproduction_exact": true
+}
