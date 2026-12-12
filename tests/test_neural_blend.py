@@ -75,3 +75,40 @@ def test_factor_ensemble_config():
         np.array([0.0, 1.0, 1000.0]), cfg["slope"], cfg["offset"], cfg["power"]
     )
     np.testing.assert_allclose(result, [0.0, 0.0, 1008.0])
+
+
+@pytest.mark.parametrize("name", ["avg_0", "embed_2"])
+def test_compact_weather_no_label_leakage(data, name):
+    from experiments.target62.run import FEATURES
+    from experiments.target62.model import predict
+
+    a, b, tr, va = data
+    mode = name.split("_")[0]
+    aa = a.copy()
+    va = va[:36]
+    tr = tr[:650]
+    aa.loc[va[0], OPEN] = "Нет"
+
+    def fit():
+        x, z = FEATURES[mode](aa, b)
+        assert all(np.isfinite(v).all() for v in x)
+        return predict(x, z, aa[TARGET].to_numpy(), tr, va, mode, 1)
+
+    q = fit()
+    aa.loc[va, TARGET] = 100000
+    np.testing.assert_array_equal(q, fit())
+    assert q.shape == (4, len(va))
+    assert np.isfinite(q).all() and (q >= 0).all() and (q[:, 0] == 0).all()
+
+
+def test_compact_selector_ignores_holdout(data):
+    from experiments.target62.run import optimize
+
+    a, *_ = data
+    folds = json.loads((ROOT / "reports/folds.json").read_text())
+    parts = {"low": np.full(len(a), 100.0), "high": np.full(len(a), 850.0)}
+    result = optimize(a, folds, parts)
+    aa = a.copy()
+    aa.loc[folds["holdout_indices"], TARGET] = 100000
+    assert optimize(aa, folds, parts) == result
+    assert np.isclose(sum(result["weights"].values()), 1.0)
