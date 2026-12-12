@@ -1,0 +1,24 @@
+{
+  "tree_weight": 0.375,
+  "weights": [
+    0.15625,
+    0.0,
+    0.46875
+  ],
+  "window": [
+    2,
+    3
+  ],
+  "cv_mae": 67.06727032988661,
+  "fold_mae": [
+    65.33240550465018,
+    66.1909684180921,
+    69.72035141784575
+  ],
+  "holdout_mae": 64.87110548471024,
+  "holdout_rows": 1566,
+  "previous_holdout_mae": 69.0279998993646,
+  "previous_cv_mae": 71.09096854221058,
+  "reused_holdout": true,
+  "kaggle_mae": null
+}

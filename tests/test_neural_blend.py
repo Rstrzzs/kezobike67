@@ -4,7 +4,8 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
-from experiments.target70.network import matrix, predict
+from experiments.target70 import network
+from experiments.target67 import net
 from src.pipeline import ROOT, DAY, OPEN, TARGET
 
 
@@ -16,16 +17,22 @@ def data():
     return a, b, f["train"], f["valid"]
 
 
-def test_features_ignore_targets(data):
+@pytest.mark.parametrize("matrix", [network.matrix, net.climate, net.daylight])
+def test_features_ignore_targets(data, matrix):
     a, b, tr, va = data
     x, z = matrix(a, b)
     np.testing.assert_array_equal(x, matrix(a.assign(**{TARGET: 0}), b)[0])
-    assert x.shape == (len(a) + len(b), 151)
+    assert x.shape[0] == len(a) + len(b)
+    if matrix is network.matrix:
+        assert x.shape[1] == 151
     assert np.isfinite(x).all()
     assert set(z.iloc[tr][DAY]).isdisjoint(z.iloc[va][DAY])
 
 
-def test_validation_labels_and_closed_hours(data):
+@pytest.mark.parametrize(
+    "matrix,predict", [(network.matrix, network.predict), (net.daylight, net.predict)]
+)
+def test_validation_labels_and_closed_hours(data, matrix, predict):
     a, b, tr, va = data
     x, z = matrix(a, b)
     y = a[TARGET].to_numpy().copy()
