@@ -1,0 +1,22 @@
+{
+  "steps": 8,
+  "weights": {
+    "parent": 0.5,
+    "local_2": 0.125,
+    "heat_2": 0.125,
+    "burst_2": 0.25
+  },
+  "cv_mae": 63.70127053077537,
+  "weight_crossfit_mae": 64.37651015325187,
+  "fold_mae": [
+    59.91671998150654,
+    63.87628878251249,
+    67.3620712529503
+  ],
+  "holdout_mae": 60.58214750085784,
+  "holdout_rows": 1566,
+  "previous_holdout_mae": 62.86182451916017,
+  "previous_cv_mae": 64.37536868974122,
+  "reused_holdout": true,
+  "kaggle_mae": null
+}

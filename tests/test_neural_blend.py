@@ -112,3 +112,31 @@ def test_compact_selector_ignores_holdout(data):
     aa.loc[folds["holdout_indices"], TARGET] = 100000
     assert optimize(aa, folds, parts) == result
     assert np.isclose(sum(result["weights"].values()), 1.0)
+
+
+@pytest.mark.parametrize("kind", ["local", "heat", "burst"])
+def test_local_features_and_prediction_ignore_validation_labels(data, kind):
+    from experiments.target_60.run import component
+
+    a, b, tr, va = data
+    tr, va = tr[:650], va[:36]
+    a = a.copy()
+    a.loc[va[0], OPEN] = "Нет"
+    pred = component(a, b, tr, va, kind, seeds=1)
+    a.loc[va, TARGET] = 100000
+    np.testing.assert_array_equal(pred, component(a, b, tr, va, kind, seeds=1))
+    assert np.isfinite(pred).all() and (pred >= 0).all()
+    assert pred.shape == (4, len(va)) and (pred[:, 0] == 0).all()
+
+
+def test_local_selection_does_not_use_holdout(data):
+    from experiments.target_60.run import choose
+
+    a, *_ = data
+    folds = json.loads((ROOT / "reports/folds.json").read_text())
+    parts = {"parent": np.full(len(a), 150.0), "candidate": np.full(len(a), 720.0)}
+    result = choose(a, folds, parts)
+    copy = a.copy()
+    copy.loc[folds["holdout_indices"], TARGET] = 100000
+    assert choose(copy, folds, parts) == result
+    assert np.isclose(sum(result["weights"].values()), 1.0)
