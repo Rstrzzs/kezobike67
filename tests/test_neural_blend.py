@@ -45,3 +45,33 @@ def test_validation_labels_and_closed_hours(data, matrix, predict):
     np.testing.assert_array_equal(pred, predict(x, z, y, tr, va, 0.08, 1, 0.045, True))
     assert (pred[:, 0] == 0).all()
     assert np.isfinite(pred).all() and (pred >= 0).all()
+
+
+@pytest.mark.parametrize("name", ["rain", "product", "rich", "split"])
+def test_factor_blend_ignores_held_out_targets(data, name):
+    from experiments.target60.run import component
+
+    a, b, tr, va = data
+    tr, va = tr[:650], va[:36]
+    a = a.copy()
+    a.loc[va[0], OPEN] = "Нет"
+    q = component(a, b, tr, va, name, seeds=1)
+    a.loc[va, TARGET] = 100000
+    np.testing.assert_array_equal(q, component(a, b, tr, va, name, seeds=1))
+    assert q.shape == (4, len(va))
+    assert (q[:, 0] == 0).all()
+    assert np.isfinite(q).all() and (q >= 0).all()
+
+
+def test_factor_ensemble_config():
+    from experiments.target60.run import CONFIG, KINDS, adjust
+
+    cfg = json.loads(CONFIG.read_text())
+    weights = cfg["weights"]
+    assert set(weights) == {"extended", *KINDS}
+    assert min(weights.values()) >= 0 and sum(weights.values()) == 1
+    assert all(v < u for v, u in zip(cfg["fold_mae"], cfg["raw_fold_mae"]))
+    result = adjust(
+        np.array([0.0, 1.0, 1000.0]), cfg["slope"], cfg["offset"], cfg["power"]
+    )
+    np.testing.assert_allclose(result, [0.0, 0.0, 1008.0])

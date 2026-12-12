@@ -1,0 +1,37 @@
+{
+  "weights": {
+    "extended": 0.3125,
+    "air": 0.0,
+    "rain": 0.125,
+    "product": 0.0625,
+    "latent": 0.0,
+    "rich": 0.25,
+    "split": 0.25,
+    "dust": 0.0,
+    "smooth": 0.0
+  },
+  "window": [
+    3
+  ],
+  "cv_mae": 64.76347904540715,
+  "fold_mae": [
+    62.614944250063346,
+    63.610402205299195,
+    68.11830488560611
+  ],
+  "raw_cv_mae": 65.21405359934155,
+  "raw_fold_mae": [
+    62.853724289252604,
+    64.60349128353712,
+    68.23077408564632
+  ],
+  "slope": 12,
+  "offset": -4,
+  "power": 1,
+  "holdout_mae": 64.20530831726748,
+  "holdout_rows": 1566,
+  "previous_holdout_mae": 64.87110548471024,
+  "previous_cv_mae": 67.06727032988661,
+  "reused_holdout": true,
+  "kaggle_mae": null
+}
